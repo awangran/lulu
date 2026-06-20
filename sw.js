@@ -3,7 +3,7 @@
  * - Map tiles are cached as you view them ("auto-cache as you walk"),
  *   capped so storage stays small. Revisited areas then work offline.
  */
-const SHELL = "lulu-shell-v1";
+const SHELL = "lulu-shell-v2";
 const TILES = "lulu-tiles-v1";
 const TILE_CAP = 4000; // ~ a few hundred MB max; old tiles evicted first
 
@@ -59,14 +59,18 @@ self.addEventListener("fetch", (e) => {
     return;
   }
 
-  // Same-origin app shell: cache-first, fall back to network.
+  // Same-origin app: network-first so updates arrive whenever you're online,
+  // falling back to the cached copy (and cached index.html) when offline.
   if (url.origin === location.origin) {
     e.respondWith((async () => {
-      const cached = await caches.match(req);
-      if (cached) return cached;
       try {
-        return await fetch(req);
+        const res = await fetch(req);
+        const c = await caches.open(SHELL);
+        c.put(req, res.clone());
+        return res;
       } catch {
+        const cached = await caches.match(req);
+        if (cached) return cached;
         if (req.mode === "navigate") return caches.match("./index.html");
         return Response.error();
       }

@@ -272,11 +272,31 @@ async function requestWakeLock() {
   catch { /* ignore */ }
 }
 
+function onGeoError(e) {
+  if (e.code === 1) { // PERMISSION_DENIED
+    setStatus("⚠︎ Location blocked — tap ▶ for help");
+    stopTracking();
+    alert(
+      "iPhone is blocking location for this app.\n\n" +
+      "Fix it:\n" +
+      "1. Settings → Privacy & Security → Location Services → ON\n" +
+      "2. In that list tap Safari Websites (and “lulu”) → “While Using” → Precise Location ON\n" +
+      "3. Reopen lulu and tap ▶ Walk again.\n\n" +
+      "iOS only asks once, so if you tapped “Don’t Allow” before, the steps above are the only way back."
+    );
+  } else if (e.code === 2) {
+    setStatus("GPS unavailable — try open sky");
+  } else if (e.code === 3) {
+    setStatus("GPS slow… still trying");
+  } else {
+    setStatus("GPS error: " + e.message);
+  }
+}
+
 function startTracking() {
   if (watchId !== null) return;
   setStatus("GPS · searching…");
-  watchId = navigator.geolocation.watchPosition(onPosition,
-    (e) => setStatus("GPS error: " + e.message),
+  watchId = navigator.geolocation.watchPosition(onPosition, onGeoError,
     { enableHighAccuracy: true, maximumAge: 1000, timeout: 20000 });
   requestWakeLock();
   following = true; updateFollowBtn();
