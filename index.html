@@ -24,6 +24,7 @@
 
   <div id="controls">
     <button id="btn-track" class="btn primary">▶ Walk</button>
+    <button id="btn-pin" class="btn round" title="Save this place">📍</button>
     <button id="btn-recenter" class="btn round active" title="Re-center on me">◎</button>
     <button id="btn-stats" class="btn round" title="Stats">▦</button>
   </div>
@@ -31,21 +32,37 @@
   <section id="panel" class="panel">
     <div class="panel-grip"></div>
     <button id="btn-close-panel" class="close" aria-label="close">✕</button>
-    <h1>Your Beijing</h1>
+    <h1>Your <span id="city-name">Beijing</span></h1>
+
+    <div id="city-chips" class="chips"></div>
+    <div id="city-picker" class="picker"></div>
+
     <div class="totals">
       <div class="card"><div class="num" id="stat-distance">0.00 km</div><div class="lbl">walked</div></div>
-      <div class="card"><div class="num" id="stat-area">0.000 km²</div><div class="lbl">explored</div></div>
+      <div class="card"><div class="num" id="stat-area">0.00 km²</div><div class="lbl">explored</div></div>
     </div>
+
     <h2>Districts explored</h2>
     <div id="district-list"><p class="hint">Start walking — districts you explore will appear here.</p></div>
 
+    <h2>Saved places</h2>
+    <div id="pin-list"><p class="hint">No saved places yet. Tap 📍 while walking.</p></div>
+
     <h2>Settings</h2>
+    <label class="opt"><input type="checkbox" id="opt-fog" />
+      <span>Fog of war <small>(dim districts you haven't explored — fades as you walk)</small></span></label>
     <label class="opt"><input type="checkbox" id="opt-china" checked />
-      <span>China GPS correction <small>(keeps the line on the real streets — leave on in Beijing)</small></span></label>
+      <span>China GPS correction <small>(keeps the line on the real streets — leave on in mainland China)</small></span></label>
     <label class="opt"><input type="checkbox" id="opt-districts" />
       <span>Show district outlines</span></label>
-    <button id="btn-clear" class="btn danger">Erase all my progress</button>
-    <p class="credit">Map data © OpenStreetMap contributors · built with Leaflet</p>
+    <label class="opt sel"><span>Map style</span>
+      <select id="opt-basemap">
+        <option value="voyager">Cute</option>
+        <option value="light">Minimal</option>
+        <option value="dark">Dark</option>
+      </select></label>
+    <button id="btn-clear" class="btn danger">Erase my trail &amp; progress</button>
+    <p class="credit">Map © OpenStreetMap &amp; CARTO · districts © Aliyun DataV · built with Leaflet</p>
   </section>
 
   <script src="./vendor/leaflet.js"></script>

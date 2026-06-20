@@ -105,6 +105,37 @@ body {
   box-shadow: none; padding: 11px; border-radius: 12px; width: 100%; margin-top: 16px; }
 .credit { font-size: 11px; color: #c0a3b1; text-align: center; margin: 18px 0 0; }
 
+/* city chips */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.chip { border: 1px solid #f1c9da; background: #fff; color: #b07b96; font-weight: 700;
+  padding: 7px 14px; border-radius: 999px; font-size: 13px; cursor: pointer; }
+.chip.on { background: var(--pink); color: #fff; border-color: var(--pink); }
+.chip.add { border-style: dashed; color: var(--pink-deep); }
+
+/* add-city picker */
+.picker { display: none; flex-direction: column; gap: 6px; background: #fff5fa;
+  border: 1px solid #f3d3e2; border-radius: 14px; padding: 12px; margin: -6px 0 16px; }
+.picker.open { display: flex; }
+.picker-head { display: flex; justify-content: space-between; font-weight: 700; color: var(--pink-deep); margin-bottom: 4px; }
+.cityopt { text-align: left; background: #fff; border: 1px solid #f1c9da; border-radius: 10px;
+  padding: 10px 12px; font-size: 14px; font-weight: 600; color: var(--ink); cursor: pointer; }
+.cityopt .cn { color: #c79bb1; font-weight: 500; margin-left: 4px; }
+.link { background: none; border: none; color: var(--pink); font-weight: 700; cursor: pointer; font-size: 13px; }
+.link.del { color: #d23; }
+
+/* pins */
+.pinrow { display: flex; justify-content: space-between; align-items: center; padding: 7px 0;
+  border-bottom: 1px solid #f3e3eb; font-size: 14px; }
+.pinrow:last-child { border-bottom: none; }
+.popdel { background: #ffe1ee; border: none; color: #d23; font-weight: 700; padding: 6px 10px;
+  border-radius: 8px; cursor: pointer; margin-top: 4px; }
+
+/* select */
+.opt.sel { align-items: center; justify-content: space-between; }
+.opt.sel select { font-size: 14px; padding: 6px 10px; border-radius: 10px; border: 1px solid #f1c9da;
+  background: #fff; color: var(--ink); font-weight: 600; }
+
 /* Leaflet tweaks */
 .leaflet-control-zoom { margin-top: calc(var(--safe-top) + 56px) !important; }
 .leaflet-control-attribution { font-size: 10px; }
+.pin svg { filter: drop-shadow(0 2px 3px rgba(0,0,0,.3)); }

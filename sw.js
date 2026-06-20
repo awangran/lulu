@@ -3,13 +3,14 @@
  * - Map tiles are cached as you view them ("auto-cache as you walk"),
  *   capped so storage stays small. Revisited areas then work offline.
  */
-const SHELL = "lulu-shell-v2";
+const SHELL = "lulu-shell-v3";
 const TILES = "lulu-tiles-v1";
 const TILE_CAP = 4000; // ~ a few hundred MB max; old tiles evicted first
 
 const SHELL_FILES = [
   "./", "./index.html", "./style.css", "./app.js", "./gcj02.js",
-  "./manifest.webmanifest", "./data/beijing-districts.json",
+  "./manifest.webmanifest",
+  "./data/cities/110000.json", "./data/cities/120000.json",
   "./vendor/leaflet.js", "./vendor/leaflet.css",
   "./vendor/images/marker-icon.png", "./vendor/images/marker-icon-2x.png",
   "./vendor/images/marker-shadow.png", "./vendor/images/layers.png",
@@ -28,7 +29,8 @@ self.addEventListener("activate", (e) => {
   )).then(() => self.clients.claim()));
 });
 
-const isTile = (url) => url.hostname.endsWith("tile.openstreetmap.org");
+const isTile = (url) =>
+  url.hostname.endsWith("tile.openstreetmap.org") || url.hostname.endsWith("basemaps.cartocdn.com");
 
 async function trimTiles() {
   const c = await caches.open(TILES);
