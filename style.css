@@ -1,0 +1,110 @@
+:root {
+  --pink: #ff5fa2;
+  --pink-deep: #ff2e8b;
+  --ink: #3a2a33;
+  --glass: rgba(255, 255, 255, 0.92);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body {
+  font: 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+  background: #ede6e2;
+}
+#map { position: fixed; inset: 0; z-index: 0; }
+
+/* top bar */
+#topbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+  display: flex; align-items: center; gap: 10px;
+  padding: calc(var(--safe-top) + 8px) 14px 8px;
+  pointer-events: none;
+}
+.brand {
+  font-weight: 800; font-size: 20px; letter-spacing: -0.5px; color: var(--pink-deep);
+  background: var(--glass); padding: 4px 12px; border-radius: 999px;
+  box-shadow: 0 2px 10px rgba(0,0,0,.12);
+}
+.brand span { color: var(--pink); margin-left: 2px; }
+.status {
+  font-size: 12px; font-weight: 600; color: var(--ink);
+  background: var(--glass); padding: 6px 12px; border-radius: 999px;
+  box-shadow: 0 2px 10px rgba(0,0,0,.12);
+}
+
+/* floating controls */
+#controls {
+  position: fixed; z-index: 500; right: 14px;
+  bottom: calc(var(--safe-bottom) + 18px);
+  display: flex; flex-direction: column; align-items: flex-end; gap: 12px;
+}
+.btn {
+  border: none; cursor: pointer; font-weight: 700; color: #fff;
+  background: var(--pink); box-shadow: 0 4px 14px rgba(255,46,139,.35);
+  transition: transform .08s ease, background .2s ease;
+}
+.btn:active { transform: scale(.94); }
+.btn.primary {
+  font-size: 17px; padding: 14px 22px; border-radius: 999px;
+}
+.btn.primary.tracking { background: var(--pink-deep); }
+.btn.round {
+  width: 50px; height: 50px; border-radius: 50%; font-size: 22px;
+  background: var(--glass); color: var(--pink-deep);
+  box-shadow: 0 3px 12px rgba(0,0,0,.18);
+}
+.btn.round.active { background: var(--pink); color: #fff; }
+
+/* bottom sheet */
+.panel {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 600;
+  background: var(--glass); backdrop-filter: blur(12px);
+  border-radius: 22px 22px 0 0;
+  box-shadow: 0 -6px 30px rgba(0,0,0,.25);
+  padding: 8px 18px calc(var(--safe-bottom) + 20px);
+  transform: translateY(calc(100% + 40px));
+  transition: transform .32s cubic-bezier(.22,1,.36,1);
+  max-height: 82vh; overflow-y: auto;
+}
+.panel.open { transform: translateY(0); }
+.panel-grip {
+  width: 42px; height: 5px; border-radius: 99px; background: #e3c3d3;
+  margin: 6px auto 4px;
+}
+.close {
+  position: absolute; top: 12px; right: 16px; border: none; background: none;
+  font-size: 18px; color: #b98aa3; cursor: pointer;
+}
+.panel h1 { font-size: 22px; margin: 6px 0 14px; color: var(--pink-deep); }
+.panel h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .6px;
+  color: #b07b96; margin: 22px 0 10px; }
+
+.totals { display: flex; gap: 12px; }
+.card { flex: 1; background: linear-gradient(135deg,#fff0f6,#ffe1ee);
+  border-radius: 16px; padding: 14px; text-align: center; }
+.card .num { font-size: 22px; font-weight: 800; color: var(--pink-deep); }
+.card .lbl { font-size: 12px; color: #a9758f; margin-top: 2px; }
+
+.drow { margin-bottom: 14px; }
+.dhead { display: flex; justify-content: space-between; font-weight: 700; font-size: 14px; }
+.dhead .cn { color: #c79bb1; font-weight: 500; font-size: 12px; }
+.pct { color: var(--pink-deep); }
+.bar { height: 8px; background: #f4dde8; border-radius: 99px; overflow: hidden; margin: 5px 0 3px; }
+.bar i { display: block; height: 100%; border-radius: 99px;
+  background: linear-gradient(90deg, #ff9ecb, var(--pink-deep)); }
+.sub { font-size: 11px; color: #ad8198; }
+.hint { color: #ad8198; font-size: 13px; }
+
+.opt { display: flex; gap: 10px; align-items: flex-start; margin: 12px 0; font-size: 14px; }
+.opt input { width: 20px; height: 20px; accent-color: var(--pink); margin-top: 1px; }
+.opt small { color: #ad8198; display: block; font-size: 12px; }
+
+.btn.danger { background: none; color: #d23; border: 1px solid #f3c4cf;
+  box-shadow: none; padding: 11px; border-radius: 12px; width: 100%; margin-top: 16px; }
+.credit { font-size: 11px; color: #c0a3b1; text-align: center; margin: 18px 0 0; }
+
+/* Leaflet tweaks */
+.leaflet-control-zoom { margin-top: calc(var(--safe-top) + 56px) !important; }
+.leaflet-control-attribution { font-size: 10px; }

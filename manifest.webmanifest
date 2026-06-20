@@ -1,0 +1,16 @@
+{
+  "name": "lulu · Beijing walk explorer",
+  "short_name": "lulu",
+  "description": "A pink trail of everywhere you've walked in Beijing, with per-district exploration.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ede6e2",
+  "theme_color": "#ff5fa2",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "./icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

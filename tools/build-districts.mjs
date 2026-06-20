@@ -1,0 +1,58 @@
+// Converts the raw DataV Beijing district boundaries (GCJ-02) to WGS-84
+// so they line up with OpenStreetMap tiles and converted GPS positions.
+// Run:  node tools/build-districts.mjs
+import fs from "node:fs";
+
+const A = 6378245.0, EE = 0.00669342162296594323;
+const tlat = (x, y) => {
+  let r = -100 + 2*x + 3*y + 0.2*y*y + 0.1*x*y + 0.2*Math.sqrt(Math.abs(x));
+  r += (20*Math.sin(6*x*Math.PI) + 20*Math.sin(2*x*Math.PI)) * 2/3;
+  r += (20*Math.sin(y*Math.PI) + 40*Math.sin(y/3*Math.PI)) * 2/3;
+  r += (160*Math.sin(y/12*Math.PI) + 320*Math.sin(y*Math.PI/30)) * 2/3;
+  return r;
+};
+const tlng = (x, y) => {
+  let r = 300 + x + 2*y + 0.1*x*x + 0.1*x*y + 0.1*Math.sqrt(Math.abs(x));
+  r += (20*Math.sin(6*x*Math.PI) + 20*Math.sin(2*x*Math.PI)) * 2/3;
+  r += (20*Math.sin(x*Math.PI) + 40*Math.sin(x/3*Math.PI)) * 2/3;
+  r += (150*Math.sin(x/12*Math.PI) + 300*Math.sin(x/30*Math.PI)) * 2/3;
+  return r;
+};
+function wgs2gcj(lng, lat) {
+  let dlat = tlat(lng - 105, lat - 35), dlng = tlng(lng - 105, lat - 35);
+  const rl = lat / 180 * Math.PI;
+  let m = Math.sin(rl); m = 1 - EE*m*m;
+  const sm = Math.sqrt(m);
+  dlat = (dlat * 180) / ((A * (1 - EE)) / (m * sm) * Math.PI);
+  dlng = (dlng * 180) / (A / sm * Math.cos(rl) * Math.PI);
+  return [lng + dlng, lat + dlat];
+}
+// Reverse: subtract the forward offset measured at the GCJ point (~1m accurate)
+function gcj2wgs(lng, lat) {
+  const [glng, glat] = wgs2gcj(lng, lat);
+  return [+(lng*2 - glng).toFixed(6), +(lat*2 - glat).toFixed(6)];
+}
+
+const EN = {
+  "东城区":"Dongcheng","西城区":"Xicheng","朝阳区":"Chaoyang","丰台区":"Fengtai",
+  "石景山区":"Shijingshan","海淀区":"Haidian","门头沟区":"Mentougou","房山区":"Fangshan",
+  "通州区":"Tongzhou","顺义区":"Shunyi","昌平区":"Changping","大兴区":"Daxing",
+  "怀柔区":"Huairou","平谷区":"Pinggu","密云区":"Miyun","延庆区":"Yanqing",
+};
+
+const convert = (c) =>
+  (typeof c[0] === "number") ? gcj2wgs(c[0], c[1]) : c.map(convert);
+
+const raw = JSON.parse(fs.readFileSync("data/_raw_beijing.json", "utf8"));
+const out = {
+  type: "FeatureCollection",
+  crs: "WGS-84 (converted from GCJ-02)",
+  features: raw.features.map((f) => ({
+    type: "Feature",
+    properties: { name: f.properties.name, name_en: EN[f.properties.name] || f.properties.name },
+    geometry: { type: f.geometry.type, coordinates: convert(f.geometry.coordinates) },
+  })),
+};
+fs.writeFileSync("data/beijing-districts.json", JSON.stringify(out));
+console.log("Wrote data/beijing-districts.json —", out.features.length, "districts,",
+  (fs.statSync("data/beijing-districts.json").size/1024).toFixed(0), "KB");
